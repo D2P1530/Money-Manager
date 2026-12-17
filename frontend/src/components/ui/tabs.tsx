@@ -51,12 +51,12 @@ export function Tabs({ tabs, value, onChange, "aria-label": ariaLabel }: TabsPro
       ref={containerRef}
       role="radiogroup"
       aria-label={ariaLabel}
-      className="relative inline-flex h-9 items-center gap-0.5 rounded border border-line bg-sunken p-0.5"
+      className="relative inline-flex h-9 items-center gap-0.5 rounded-sm border border-line bg-sunken p-0.5"
     >
       {indicator && (
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-0.5 top-0.5 rounded-sm bg-ink transition-[left,width] duration-200 ease-out-quart"
+          className="pointer-events-none absolute bottom-0.5 top-0.5 rounded-xs bg-ink transition-[left,width] duration-200 ease-out-quart"
           style={{ left: indicator.left, width: indicator.width }}
         />
       )}
@@ -73,8 +73,8 @@ export function Tabs({ tabs, value, onChange, "aria-label": ariaLabel }: TabsPro
             onClick={() => onChange(tab.value)}
             onKeyDown={(e) => handleKeyDown(e, index)}
             className={cn(
-              "relative z-10 h-full rounded-sm px-3 text-[13px] font-medium transition-colors duration-150",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              "relative z-10 h-full rounded-xs px-3 text-[13px] font-medium transition-colors duration-150",
+              "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent",
               active ? "text-paper" : "text-ink-soft hover:text-ink"
             )}
           >

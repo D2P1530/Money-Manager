@@ -13,8 +13,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         type={type}
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 rounded font-medium transition-colors duration-150",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-paper",
+          "inline-flex items-center justify-center gap-1.5 rounded-sm font-medium transition-colors duration-150",
+          "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-paper",
           "disabled:pointer-events-none disabled:opacity-50",
           size === "md" && "h-9 px-4 text-sm",
           size === "sm" && "h-7 px-2.5 text-xs",

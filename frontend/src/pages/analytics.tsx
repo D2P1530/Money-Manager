@@ -184,6 +184,7 @@ export function AnalyticsPage() {
                         axisLine={{ stroke: chartColors.line }}
                         tickLine={false}
                         tickFormatter={formatMonthAxis}
+                        minTickGap={24}
                       />
                       <YAxis tick={axisTick} axisLine={false} tickLine={false} width={56} tickFormatter={formatAxisValue} />
                       <Tooltip

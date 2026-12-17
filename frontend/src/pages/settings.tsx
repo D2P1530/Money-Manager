@@ -28,12 +28,12 @@ export function SettingsPage() {
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [confirmText, setConfirmText] = useState("");
   const [pendingSoldeInitial, setPendingSoldeInitial] = useState<number | null>(null);
-  const timeoutRef = useRef<number>();
+  const timeoutRef = useRef<number | undefined>(undefined);
 
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
   const [exported, setExported] = useState(false);
-  const exportTimeoutRef = useRef<number>();
+  const exportTimeoutRef = useRef<number | undefined>(undefined);
 
   const [deleteAllOpen, setDeleteAllOpen] = useState(false);
   const [deleteAllText, setDeleteAllText] = useState("");
@@ -291,7 +291,7 @@ export function SettingsPage() {
         onClose={closeConfirmModal}
         title="Confirmer la modification du solde initial"
       >
-        <div className="rounded border border-negative/30 bg-negative/10 px-4 py-3 text-[13px] text-negative">
+        <div className="rounded-sm border border-negative/30 bg-negative/10 px-4 py-3 text-[13px] text-negative">
           Modifier le solde initial affecte tous les calculs et tout l'historique du solde
           attendu. Cette action ne peut pas être annulée automatiquement.
         </div>
@@ -328,7 +328,7 @@ export function SettingsPage() {
         onClose={closeDeleteAllModal}
         title="Confirmer la suppression de toutes les données"
       >
-        <div className="rounded border border-negative/30 bg-negative/10 px-4 py-3 text-[13px] text-negative">
+        <div className="rounded-sm border border-negative/30 bg-negative/10 px-4 py-3 text-[13px] text-negative">
           Cette action supprime définitivement toutes les transactions, tous les abonnements
           et tous les paiements récurrents. Elle ne peut pas être annulée.
         </div>

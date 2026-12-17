@@ -21,7 +21,8 @@ const schema = z.object({
   description: z.string().optional(),
 });
 
-type FormValues = z.infer<typeof schema>;
+type FormValues = z.output<typeof schema>;
+type FormInput = z.input<typeof schema>;
 
 type Props = {
   open: boolean;
@@ -45,7 +46,7 @@ export function TransactionFormModal({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FormValues>({
+  } = useForm<FormInput, unknown, FormValues>({
     resolver: zodResolver(schema),
     defaultValues: { type: defaultType, date: today() },
   });
@@ -151,7 +152,7 @@ export function TransactionFormModal({
               {...fieldProps}
               rows={2}
               placeholder="Ex. : abonnement annuel, reçu #1042…"
-              className="w-full resize-none rounded border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition-colors duration-150 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              className="w-full resize-none rounded-sm border border-line-strong bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition-colors duration-150 focus:border-accent focus:outline-hidden focus:ring-1 focus:ring-accent"
               {...register("description")}
             />
           )}

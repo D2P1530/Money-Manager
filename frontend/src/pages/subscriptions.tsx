@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -35,8 +35,10 @@ const recurringSchema = z.object({
   prochainPaiement: z.string().min(1, "Date requise"),
 });
 
-type SubFormValues = z.infer<typeof subSchema>;
-type RecurringFormValues = z.infer<typeof recurringSchema>;
+type SubFormValues = z.output<typeof subSchema>;
+type SubFormInput = z.input<typeof subSchema>;
+type RecurringFormValues = z.output<typeof recurringSchema>;
+type RecurringFormInput = z.input<typeof recurringSchema>;
 
 export function SubscriptionsPage() {
   const {
@@ -58,12 +60,12 @@ export function SubscriptionsPage() {
   const [editRecurringTarget, setEditRecurringTarget] = useState<RecurringPayment | null>(null);
   const [deleteRecurringTarget, setDeleteRecurringTarget] = useState<RecurringPayment | null>(null);
 
-  const subForm = useForm<SubFormValues>({
+  const subForm = useForm<SubFormInput, unknown, SubFormValues>({
     resolver: zodResolver(subSchema),
     defaultValues: { periodicite: "mensuel" },
   });
 
-  const recurringForm = useForm<RecurringFormValues>({
+  const recurringForm = useForm<RecurringFormInput, unknown, RecurringFormValues>({
     resolver: zodResolver(recurringSchema),
     defaultValues: { type: "depense", periodicite: "mensuel", prochainPaiement: today() },
   });
@@ -319,7 +321,7 @@ export function SubscriptionsPage() {
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-ink">{subscription.nom}</p>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-soft">
-                        <span className="rounded-sm bg-sunken px-1.5 py-0.5 font-medium">
+                        <span className="rounded-xs bg-sunken px-1.5 py-0.5 font-medium">
                           {subscription.categorie}
                         </span>
                         <span className="whitespace-nowrap font-mono tabular-nums">
@@ -347,7 +349,7 @@ export function SubscriptionsPage() {
                       <button
                         type="button"
                         aria-label={`Modifier ${subscription.nom}`}
-                        className="flex h-9 w-9 items-center justify-center rounded text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                         onClick={() => openEditSub(subscription)}
                       >
                         <Pencil className="h-4 w-4" aria-hidden />
@@ -355,7 +357,7 @@ export function SubscriptionsPage() {
                       <button
                         type="button"
                         aria-label={`Supprimer ${subscription.nom}`}
-                        className="flex h-9 w-9 items-center justify-center rounded text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                         onClick={() => setDeleteSubTarget(subscription)}
                       >
                         <Trash2 className="h-4 w-4" aria-hidden />
@@ -408,7 +410,7 @@ export function SubscriptionsPage() {
                       <button
                         type="button"
                         aria-label={`Modifier ${subscription.nom}`}
-                        className="flex h-9 w-9 items-center justify-center rounded text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                         onClick={() => openEditSub(subscription)}
                       >
                         <Pencil className="h-4 w-4" aria-hidden />
@@ -416,7 +418,7 @@ export function SubscriptionsPage() {
                       <button
                         type="button"
                         aria-label={`Supprimer ${subscription.nom}`}
-                        className="flex h-9 w-9 items-center justify-center rounded text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                        className="flex h-9 w-9 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                         onClick={() => setDeleteSubTarget(subscription)}
                       >
                         <Trash2 className="h-4 w-4" aria-hidden />
@@ -534,7 +536,7 @@ export function SubscriptionsPage() {
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium text-ink">{payment.nom}</p>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-soft">
-                        <span className="rounded-sm bg-sunken px-1.5 py-0.5 font-medium">
+                        <span className="rounded-xs bg-sunken px-1.5 py-0.5 font-medium">
                           {payment.categorie}
                         </span>
                         <span className="whitespace-nowrap font-mono tabular-nums">
@@ -557,7 +559,7 @@ export function SubscriptionsPage() {
                     <button
                       type="button"
                       aria-label={`Modifier ${payment.nom}`}
-                      className="flex h-11 w-11 items-center justify-center rounded text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="flex h-11 w-11 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-sunken hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                       onClick={() => openEditRecurring(payment)}
                     >
                       <Pencil className="h-4 w-4" aria-hidden />
@@ -565,7 +567,7 @@ export function SubscriptionsPage() {
                     <button
                       type="button"
                       aria-label={`Supprimer ${payment.nom}`}
-                      className="flex h-11 w-11 items-center justify-center rounded text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                      className="flex h-11 w-11 items-center justify-center rounded-sm text-ink-faint transition-colors hover:bg-negative/10 hover:text-negative focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                       onClick={() => setDeleteRecurringTarget(payment)}
                     >
                       <Trash2 className="h-4 w-4" aria-hidden />
@@ -590,7 +592,7 @@ export function SubscriptionsPage() {
           Supprimer cet abonnement ? Cette opération est irréversible.
         </p>
         {deleteSubTarget && (
-          <div className="mt-3 rounded border border-line bg-sunken px-4 py-3 text-[13px]">
+          <div className="mt-3 rounded-sm border border-line bg-sunken px-4 py-3 text-[13px]">
             <p className="font-medium text-ink">{deleteSubTarget.nom}</p>
             <p className="mt-0.5 font-mono tabular-nums text-ink-soft">
               {formatCurrency(deleteSubTarget.montant)}
@@ -621,7 +623,7 @@ export function SubscriptionsPage() {
           Supprimer ce paiement récurrent ? Cette opération est irréversible.
         </p>
         {deleteRecurringTarget && (
-          <div className="mt-3 rounded border border-line bg-sunken px-4 py-3 text-[13px]">
+          <div className="mt-3 rounded-sm border border-line bg-sunken px-4 py-3 text-[13px]">
             <p className="font-medium text-ink">{deleteRecurringTarget.nom}</p>
             <p className="mt-0.5 font-mono tabular-nums text-ink-soft">
               {formatCurrency(deleteRecurringTarget.montant)}

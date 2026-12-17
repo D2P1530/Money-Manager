@@ -82,7 +82,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="modal-animate flex w-full max-w-md flex-col rounded-md border border-line bg-surface shadow-xl shadow-ink/10 focus:outline-none max-h-[80vh]"
+        className="modal-animate flex w-full max-w-md flex-col rounded-md border border-line bg-surface shadow-xl shadow-ink/10 focus:outline-hidden max-h-[80vh]"
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3.5">
           <h2 id={titleId} className="min-w-0 truncate text-[15px] font-semibold tracking-tight text-ink">
@@ -91,7 +91,7 @@ export function Modal({
           <button
             onClick={onClose}
             aria-label="Fermer"
-            className="shrink-0 rounded p-1 text-ink-soft transition-colors duration-150 hover:bg-sunken hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="shrink-0 rounded-sm p-1 text-ink-soft transition-colors duration-150 hover:bg-sunken hover:text-ink focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
           >
             <X className="h-4 w-4" aria-hidden />
           </button>
