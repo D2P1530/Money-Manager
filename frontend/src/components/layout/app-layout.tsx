@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router";
 import {
   ArrowLeftRight,
   ChartLine,
@@ -72,8 +72,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     onFocus={() => prefetchRoute(item.to)}
                     className={({ isActive }) =>
                       cn(
-                        "flex items-center gap-2.5 rounded border px-3 py-2 text-sm transition-colors duration-150",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent",
+                        "flex items-center gap-2.5 rounded-sm border px-3 py-2 text-sm transition-colors duration-150",
+                        "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent",
                         isActive
                           ? "border-line bg-surface font-medium text-ink"
                           : "border-transparent text-ink-soft hover:bg-surface/60 hover:text-ink"

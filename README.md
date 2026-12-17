@@ -18,7 +18,7 @@ Construit avec **React + Vite** (frontend) et **NestJS + Prisma + SQLite** (back
 
 ## Prérequis
 
-- [Node.js](https://nodejs.org/) v18 ou supérieur
+- [Node.js](https://nodejs.org/) v26 (LTS) ou supérieur
 - npm
 
 ---
@@ -104,15 +104,15 @@ Le frontend tourne sur `http://localhost:5173`.
 
 **Frontend**
 
-- React 18 + TypeScript
+- React 19 + TypeScript
 - Vite
-- Tailwind CSS
+- Tailwind CSS 4
 - Recharts (graphiques)
 - React Hook Form + Zod (formulaires)
 
 **Backend**
 
-- NestJS
+- NestJS 11
 - Prisma ORM
 - SQLite
 

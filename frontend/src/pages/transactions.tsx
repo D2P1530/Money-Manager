@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router";
 import { AlignLeft, Pencil, Plus, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -235,7 +235,7 @@ export function TransactionsPage() {
                 ))}
               </Select>
             </div>
-            <div className="w-[7.5rem]">
+            <div className="w-30">
               <label
                 htmlFor="filtre-min"
                 className="mb-1 block text-xs font-medium text-ink-soft"
@@ -250,7 +250,7 @@ export function TransactionsPage() {
                 onChange={(event) => setFilters((prev) => ({ ...prev, min: event.target.value }))}
               />
             </div>
-            <div className="w-[7.5rem]">
+            <div className="w-30">
               <label
                 htmlFor="filtre-max"
                 className="mb-1 block text-xs font-medium text-ink-soft"
@@ -352,7 +352,7 @@ export function TransactionsPage() {
                           <button
                             type="button"
                             aria-label={`Voir la description de ${transaction.titre}`}
-                            className="-m-1.5 shrink-0 rounded p-1.5 text-ink-faint transition-colors hover:text-ink-soft focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+                            className="-m-1.5 shrink-0 rounded-sm p-1.5 text-ink-faint transition-colors hover:text-ink-soft focus:outline-hidden focus-visible:ring-1 focus-visible:ring-accent"
                             onClick={() => setDescriptionTarget(transaction)}
                           >
                             <AlignLeft className="h-3.5 w-3.5" aria-hidden />
@@ -364,7 +364,7 @@ export function TransactionsPage() {
                       </span>
                     </td>
                     <td className="hidden px-3 py-2.5 md:table-cell">
-                      <span className="rounded-sm bg-sunken px-1.5 py-0.5 text-[11px] font-medium text-ink-soft">
+                      <span className="rounded-xs bg-sunken px-1.5 py-0.5 text-[11px] font-medium text-ink-soft">
                         {transaction.categorie}
                       </span>
                     </td>
@@ -475,7 +475,7 @@ export function TransactionsPage() {
           Supprimer cette transaction ? Cette opération est irréversible.
         </p>
         {deleteTarget && (
-          <div className="mt-3 rounded border border-line bg-sunken px-4 py-3 text-[13px]">
+          <div className="mt-3 rounded-sm border border-line bg-sunken px-4 py-3 text-[13px]">
             <p className="font-medium text-ink">{deleteTarget.titre}</p>
             <p className="mt-0.5 font-mono tabular-nums text-ink-soft">
               {formatCurrency(deleteTarget.montant)} · {formatDate(deleteTarget.date)}

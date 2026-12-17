@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Repeat, TrendingDown, TrendingUp } from "lucide-react";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -96,7 +96,7 @@ export function DashboardPage() {
             <Input
               id="solde-banque"
               inputMode="decimal"
-              className="h-8 max-w-[10rem] font-mono text-[13px]"
+              className="h-8 max-w-40 font-mono text-[13px]"
               value={soldeBanque}
               onChange={(event) => {
                 setSoldeBanque(event.target.value);
@@ -173,6 +173,7 @@ export function DashboardPage() {
                   axisLine={{ stroke: chartColors.line }}
                   tickLine={false}
                   tickFormatter={formatMonthAxis}
+                  minTickGap={24}
                 />
                 <YAxis tick={axisTick} axisLine={false} tickLine={false} width={56} tickFormatter={formatAxisValue} />
                 <Tooltip

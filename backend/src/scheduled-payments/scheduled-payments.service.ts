@@ -45,7 +45,10 @@ export class ScheduledPaymentsService {
       await this.prisma.subscription.update({
         where: { id: subscription.id },
         data: {
-          prochainPaiement: nextPaymentDate(subscription.prochainPaiement, subscription.periodicite),
+          prochainPaiement: nextPaymentDate(
+            subscription.prochainPaiement,
+            subscription.periodicite,
+          ),
         },
       });
     }
@@ -68,7 +71,10 @@ export class ScheduledPaymentsService {
       await this.prisma.recurringPayment.update({
         where: { id: payment.id },
         data: {
-          prochainPaiement: nextPaymentDate(payment.prochainPaiement, payment.periodicite),
+          prochainPaiement: nextPaymentDate(
+            payment.prochainPaiement,
+            payment.periodicite,
+          ),
         },
       });
     }
